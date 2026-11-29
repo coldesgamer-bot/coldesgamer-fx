@@ -814,7 +814,33 @@ html[data-theme=light] .lki{color:#3d3262}html[data-theme=light] .lki:hover{back
 .rvp{display:flex;gap:10px;overflow-x:auto;text-align:left;scrollbar-width:none}.rcp{flex:0 0 220px;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px;background:rgba(10,21,32,.8)}.rcp .rs{color:#38bdf8;letter-spacing:2px;font-size:12px}.rcp i{display:block;color:var(--mu);font-size:12px;margin:6px 0 10px}.rcp .rw{display:flex;gap:8px;align-items:center}.rcp .ra{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#0B4A6F);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none}.rcp b{font-size:12px}.rcp small{display:block;color:var(--mu);font-size:11px}
 .cw>*,.it .f,.g2>*,.card{min-width:0}.it .f input,.it .f textarea{max-width:100%}
 html .cbx,html[data-theme=light] .cbx{display:block;max-width:460px;margin:14px auto 0;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
-.lg,.up .pv{position:relative}.lg{overflow:hidden}.lg::before{content:"";position:absolute;inset:-9%;background:inherit;background-size:cover;background-position:center;border-radius:inherit;pointer-events:none}.lg svg{position:relative;z-index:1}
+/* loader (same as the portfolio) */
+#ld{z-index:70;position:fixed;inset:0;z-index:100;background:#02050A;display:flex;flex-direction:column;justify-content:space-between;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(30px + env(safe-area-inset-bottom,0px));transition:opacity .9s ease,visibility .9s}
+#ld::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(transparent,rgba(56,189,248,.18),transparent);animation:scan 2.4s linear infinite}
+@keyframes scan{to{top:100%}}
+#ld.out{opacity:0;visibility:hidden}
+.apn{position:absolute;left:0;right:0;height:50.3%;background:repeating-linear-gradient(0deg,rgba(56,189,248,.07) 0 1px,transparent 1px 4px),#02050A;transition:transform 1s cubic-bezier(.77,0,.18,1);will-change:transform}
+.apn.atp{top:0}.apn.abt{bottom:0}
+.asl{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#7dd3fc,transparent);box-shadow:0 0 18px #38bdf8;transform:scaleX(0);opacity:0;z-index:2}
+#ld.gx .asl{transform:scaleX(1);opacity:1;transition:transform .45s ease,opacity .2s}
+#ld.gx::after,#ld.opn::after{display:none}
+#ld.gx .mark{animation:glx .5s steps(3) forwards}
+#ld.gx .albar{opacity:0;transition:opacity .25s}
+@keyframes glx{25%{transform:translateX(-7px);filter:blur(1px)}50%{transform:translateX(9px) skewX(-8deg);filter:blur(3px)}100%{opacity:0;filter:blur(10px);transform:scaleY(.08)}}
+#ld.opn{background:transparent;pointer-events:none}
+#ld.opn .apn.atp{transform:translateY(-101%)}#ld.opn .apn.abt{transform:translateY(101%)}
+#ld.opn .asl{opacity:0;transition:opacity .35s}
+.mark{font:800 clamp(36px,10.4vw,110px) Manrope,system-ui,sans-serif;white-space:pre;letter-spacing:-.03em;text-align:center;display:flex;justify-content:center;position:relative;z-index:1;text-shadow:0 0 40px rgba(56,189,248,.45);color:#EEF6FB}
+.mark span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(8px);animation:mup .7s cubic-bezier(.2,.8,.2,1) forwards}
+.mark i{display:inline-block;width:.2em;height:.2em;background:#38bdf8;margin:0 0 .12em .06em;align-self:flex-end;opacity:0;animation:mup .7s 1.1s forwards}
+@keyframes mup{to{opacity:1;transform:none;filter:none}}
+.albar{position:relative;z-index:1;font-size:12px;letter-spacing:.16em;color:#8ca3b5}
+.albar div{display:flex;justify-content:space-between;margin-bottom:10px}
+.albar b{color:#EEF6FB;font-weight:700}
+.albar .tr{height:2px;background:rgba(255,255,255,.14)}.albar .tr i{display:block;height:100%;width:0;background:#38bdf8;box-shadow:0 0 12px #38bdf8}
+#ld{align-items:stretch}
+#ld::before{display:none}#ld.out{animation:none}
+.lg::before{content:none}
 </style>
 </head>
 <body>
@@ -846,7 +872,7 @@ html .cbx,html[data-theme=light] .cbx{display:block;max-width:460px;margin:14px 
   <button class="btn p" style="width:100%;margin-top:14px;justify-content:center" id="rset">Save new password</button>
   <div class="msg" id="rmsg"></div>
 </div></div>
-<div id="ld" class="hide"><div class="mark"><span style="animation-delay:0.00s">C</span><span style="animation-delay:0.09s">O</span><span style="animation-delay:0.18s">L</span><span style="animation-delay:0.27s">D</span><span style="animation-delay:0.36s">E</span><span style="animation-delay:0.45s">S</span><span style="animation-delay:0.54s"> </span><span style="animation-delay:0.63s">G</span><span style="animation-delay:0.72s">A</span><span style="animation-delay:0.81s">M</span><span style="animation-delay:0.90s">E</span><span style="animation-delay:0.99s">R</span><i></i></div></div>
+<div id="ld" class="hide"><i class="apn atp"></i><i class="apn abt"></i><i class="asl"></i><span></span><div class="mark" id="amark"></div><div class="albar"><div><span>LOADING ADMIN</span><b id="anum">000</b></div><div class="tr"><i id="abar"></i></div></div></div>
 
 <div id="app" class="hide"><div class="wrap">
   <header class="top gl"><div class="brand"><div class="lg"><svg viewBox="0 0 24 24" fill="#031018"><path d="M12 3a9 9 0 100 18 9 9 0 007.5-4l-3.2-1.8A5.2 5.2 0 1112 6.8a5.2 5.2 0 014.3 2.3l3.2-1.8A9 9 0 0012 3z"/></svg></div><div>Coldes Gamer<small>Admin panel</small></div></div>
@@ -969,7 +995,9 @@ function flipShuffle(g){var kids=[].slice.call(g.children),before=kids.map(funct
 
 function getCred(){return {e:(typeof SESS!=='undefined'&&SESS&&SESS.e)||''}}
 function hashPw(p,salt){var d=new TextEncoder().encode(salt+':'+p);if(window.crypto&&crypto.subtle)return crypto.subtle.digest('SHA-256',d).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')});var h=5381;for(var i=0;i<d.length;i++)h=((h<<5)+h+d[i])|0;return Promise.resolve(String(h))}
-function enterApp(fast){try{localStorage.setItem('cs_admin','1')}catch(e){}$('login').classList.add('hide');var l=$('ld');l.classList.remove('hide');window.ldPlay&&ldPlay();setTimeout(function(){$('app').classList.remove('hide');l.classList.add('out');setTimeout(function(){render();document.body.classList.add('rise0')},350);setTimeout(function(){l.classList.add('hide');l.classList.remove('out');l.classList.remove('lp');document.body.classList.remove('rise0')},fast?1300:2200)},fast?450:1400)}
+function enterApp(fast){try{localStorage.setItem('cs_admin','1')}catch(e){}$('login').classList.add('hide');var l=$('ld');l.classList.remove('hide','opn','gx');var dur=fast?1100:2000,p0=performance.now();
+ (function tk(now){var n=Math.min(100,(now-p0)/dur*100);$('anum').textContent=String(Math.floor(n)).padStart(3,'0');$('abar').style.width=n+'%';if(n<100){requestAnimationFrame(tk);return}
+  l.classList.add('gx');setTimeout(function(){l.classList.add('opn');$('app').classList.remove('hide');setTimeout(function(){render();document.body.classList.add('rise0')},150);setTimeout(function(){l.classList.add('hide');l.classList.remove('opn','gx');document.body.classList.remove('rise0')},1400)},500)})(p0)}
 function platName(u){u=(u||'').trim();if(!u)return '';var s=u.toLowerCase(),M=[[/discord/,'Discord'],[/(^|\/\/|\.)(x|twitter)\.com/,'X / Twitter'],[/youtu/,'YouTube'],[/instagram/,'Instagram'],[/t\.me|telegram/,'Telegram'],[/wa\.me|whatsapp/,'WhatsApp'],[/^mailto:/,'Email'],[/tiktok/,'TikTok'],[/twitch/,'Twitch'],[/github/,'GitHub'],[/reddit/,'Reddit'],[/facebook|fb\.com/,'Facebook'],[/linkedin/,'LinkedIn'],[/behance/,'Behance'],[/fiverr/,'Fiverr'],[/upwork/,'Upwork']];for(var i=0;i<M.length;i++)if(M[i][0].test(s))return M[i][1];if(s.indexOf('.')<1)return '';var m=s.replace(/^[a-z]+:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0].split('.')[0];return /^[a-z0-9-]{2,}$/.test(m)?m[0].toUpperCase()+m.slice(1):''}
 function ytKey(){try{return localStorage.getItem('cs_yt_key')||''}catch(e){return ''}}
 function ytParse(v){v=v.trim();var m;if(m=v.match(/youtube\.com\/channel\/(UC[\w-]{20,})/i))return{id:m[1]};if(m=v.match(/youtube\.com\/@([\w.\-%]+)/i))return{h:decodeURIComponent(m[1])};if(m=v.match(/youtube\.com\/(?:c|user)\/([\w.\-%]+)/i))return{u:m[1],h:m[1]};if(/^UC[\w-]{20,}$/.test(v))return{id:v};return{h:v.replace(/^@/,'').split(/[\/?#]/)[0]}}
@@ -1243,5 +1271,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('#li,#sa,#f
 (async function(){var hs=location.hash,l0=$('ld');if(/type=recovery/.test(hs)){var mm=/access_token=([^&]+)/.exec(hs);if(mm){RECTOK=decodeURIComponent(mm[1]);history.replaceState(null,'',location.pathname);document.documentElement.classList.remove('has');if(l0)l0.classList.add('hide');lscr('rsc');return}}
  try{SESS=JSON.parse(localStorage.getItem('cs_sb')||'null')}catch(e){}if(SESS&&SB_OK()){try{await sbLoad();enterApp(true);return}catch(e){}}document.documentElement.classList.remove('has');if(l0)l0.classList.add('hide');lscr('lc')})();
 </script>
+<script>(function(){var L=document.getElementById('ld'),mk=document.getElementById('amark');'COLDES GAMER'.split('').forEach(function(ch,i){var e=document.createElement('span');e.textContent=ch;e.style.animationDelay=(i*.09)+'s';mk.appendChild(e)});mk.insertAdjacentHTML('beforeend','<i></i>');
+var n=14,t=['0 0','100% 0'],b=['0 100%','100% 100%'];for(var i=n;i>=0;i--){var x=(i*100/n)+'%';t.push(x+' '+(i%2?'100%':'calc(100% - 20px)'));b.push(x+' '+(i%2?'0':'20px'))}L.querySelector('.apn.atp').style.clipPath='polygon('+t.join(',')+')';L.querySelector('.apn.abt').style.clipPath='polygon('+b.join(',')+')'})();</script>
 </body>
 </html>

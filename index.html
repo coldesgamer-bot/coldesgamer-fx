@@ -473,27 +473,38 @@ html.ml .hc>p,html.ml .ab p,html.ml #faq details p,html.ml .cp,html.ml .ft-d,htm
 .tav span{margin-left:-8px!important;box-shadow:-8px 0 16px rgba(0,0,0,.65),0 0 0 1.5px rgba(125,211,252,.42)!important;z-index:auto!important}
 .tav span:first-child{margin-left:0!important}
 
-/* loader (same as the admin panel) */
-#ld{position:fixed;inset:0;z-index:100;background:var(--bg,#03070c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;will-change:transform}
-#ld::after{content:"";position:absolute;left:0;right:0;top:100%;height:24vh;background:linear-gradient(to bottom,var(--bg,#03070c),transparent);pointer-events:none}
-#ld::before{content:"";position:absolute;left:0;right:0;top:100%;margin-top:12vh;height:2px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.95),transparent);box-shadow:0 0 16px 2px rgba(56,189,248,.4);z-index:1;opacity:0;transition:opacity .2s}
-#ld.out{animation:ldup 1.3s cubic-bezier(.65,0,.35,1) forwards;pointer-events:none}
-#ld.out::before{opacity:1}
-@keyframes ldup{to{transform:translate3d(0,calc(-100% - 24vh),0)}}
-#ld .mark{font:800 clamp(34px,10vw,72px)/1 Manrope,system-ui,sans-serif;white-space:pre;letter-spacing:-.03em;display:flex;justify-content:center;text-shadow:0 0 40px rgba(56,189,248,.45);color:#EEF6FB;position:relative}
-#ld .mark span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(8px);animation:mup .7s cubic-bezier(.2,.8,.2,1) forwards}
-#ld .mark i{display:inline-block;width:.2em;height:.2em;background:#38bdf8;margin:0 0 .12em .06em;align-self:flex-end;opacity:0;animation:mup .7s 1.1s forwards}
-#ld.out .mark{opacity:0;transition:opacity .35s}
+/* loader (original look) */
+#ld{position:fixed;inset:0;z-index:100;background:#02050A;display:flex;flex-direction:column;justify-content:space-between;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(30px + env(safe-area-inset-bottom,0px));transition:opacity .9s ease,visibility .9s}
+#ld::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(transparent,rgba(56,189,248,.18),transparent);animation:scan 2.4s linear infinite}
+@keyframes scan{to{top:100%}}
+#ld.out{opacity:0;visibility:hidden}
+.lp{position:absolute;left:0;right:0;height:50.3%;background:repeating-linear-gradient(0deg,rgba(56,189,248,.07) 0 1px,transparent 1px 4px),#02050A;transition:transform 1s cubic-bezier(.77,0,.18,1);will-change:transform}
+.lp.lt{top:0}.lp.lb{bottom:0}
+.sl{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--vl),transparent);box-shadow:0 0 18px var(--v);transform:scaleX(0);opacity:0;z-index:2}
+#ld.gl .sl{transform:scaleX(1);opacity:1;transition:transform .45s ease,opacity .2s}
+#ld.gl::after,#ld.open::after{display:none}
+#ld.gl .mark{animation:gl .5s steps(3) forwards}
+#ld.gl .lbar,#ld.gl #skip{opacity:0;transition:opacity .25s}
+@keyframes gl{25%{transform:translateX(-7px);filter:blur(1px)}50%{transform:translateX(9px) skewX(-8deg);filter:blur(3px)}100%{opacity:0;filter:blur(10px);transform:scaleY(.08)}}
+#ld.open{background:transparent;pointer-events:none}
+#ld.open .lp.lt{transform:translateY(-101%)}#ld.open .lp.lb{transform:translateY(101%)}
+#ld.open .sl{opacity:0;transition:opacity .35s}
+#skip{align-self:flex-end;background:transparent;color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:500 13px Outfit,system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;position:relative;z-index:1}
+.mark{font:800 clamp(36px,10.4vw,110px) Manrope,system-ui,sans-serif;white-space:pre;letter-spacing:-.03em;text-align:center;display:flex;justify-content:center;position:relative;z-index:1;text-shadow:0 0 40px rgba(56,189,248,.45);color:#EEF6FB}
+.mark span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(8px);animation:mup .7s cubic-bezier(.2,.8,.2,1) forwards}
+.mark i{display:inline-block;width:.2em;height:.2em;background:var(--v);margin:0 0 .12em .06em;align-self:flex-end;opacity:0;animation:mup .7s 1.1s forwards}
 @keyframes mup{to{opacity:1;transform:none;filter:none}}
+.lbar{position:relative;z-index:1;font-size:12px;letter-spacing:.16em;color:var(--mu)}
+.lbar div{display:flex;justify-content:space-between;margin-bottom:10px}
+.lbar b{color:#EEF6FB;font-weight:700}
+.lbar .tr{height:2px;background:var(--line)}.lbar .tr i{display:block;height:100%;width:0;background:var(--v);box-shadow:0 0 12px var(--v)}
 /* hero text stays hidden until its own animation starts (no flash before the animation) */
 html.pre .hc>*{opacity:0!important}
 /* creators / reviews dots: fewer dots, arrows always visible */
 .cnav{gap:30px}.cnb{flex:none}.cdots{flex:0 1 auto;min-width:0}
-/* logos: crop the extra edge of uploaded images */
-.lg0,.avs,.clg{position:relative;overflow:hidden}
-.lg0::before,.avs::before,.clg::before{content:"";position:absolute;inset:-9%;background:inherit;background-size:cover;background-position:center;border-radius:inherit;pointer-events:none}
-.lg0 svg,.avs svg,.clg svg{position:relative;z-index:1}
-.lg0 img,.avs img,.clg img{transform:scale(1.14)}
+/* about logo: show the uploaded image exactly as it is (no extra frame, no cropping) */
+.avs[style*="background-image"],.clg[style*="background-image"]{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;border:0!important;border-radius:0!important;overflow:visible;box-shadow:none}
+.avs img,.clg img{object-fit:contain!important;border-radius:0!important}
 /* contact (original look) */
 #contact{max-width:560px}#contact .cp{color:var(--mu);font-size:17px;line-height:1.55;margin:14px auto 26px;max-width:none}
 #cts{margin:0;gap:0}#cts .btn{width:100%;padding:15px;font-size:16px;gap:10px}#cts .btn svg{width:22px;height:22px}
@@ -513,7 +524,7 @@ html.pre .hc>*{opacity:0!important}
 </head>
 <body class="ld">
 <canvas id="pt"></canvas>
-<div id="ld" aria-label="Loading"><div class="mark" id="mark"></div></div>
+<div id="ld" aria-label="Loading"><i class="lp lt"></i><i class="lp lb"></i><i class="sl"></i><button id="skip">SKIP INTRO</button><div class="mark" id="mark"></div><div class="lbar"><div><span>LOADING PORTFOLIO</span><b id="num">000</b></div><div class="tr"><i id="bar"></i></div><div style="margin:10px 0 0"><span id="lb1">COLDES GAMER</span><span>THUMBNAILS</span></div></div></div>
 
 <nav class="nav">
   <a class="logo" href="#home"><span class="lg0"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 007.5-4l-3.2-1.8A5.2 5.2 0 1112 6.8a5.2 5.2 0 014.3 2.3l3.2-1.8A9 9 0 0012 3z"/></svg></span><span class="sn">Coldes Gamer</span></a>
@@ -860,15 +871,21 @@ function tg(d){var s=d.querySelector('summary'),p=d.querySelector('p');
  a.oncancel=function(){d.style.overflow=''}}
 fq.addEventListener('click',function(e){var s=e.target.closest('summary');if(!s)return;e.preventDefault();tg(s.parentNode)})})();
 /* loader */
-(function(){var L=$('ld'),mk=$('mark'),fin=false,nm=String(SITE.loader||SITE.name||'COLDES GAMER').toUpperCase();
+(function(){var L=$('ld'),mk=$('mark'),fin=false,p0=performance.now(),ready=false,nm=String(SITE.loader||SITE.name||'COLDES GAMER').toUpperCase();
 nm.split('').forEach(function(ch,i){var e=document.createElement('span');e.textContent=ch;e.style.animationDelay=(i*.09)+'s';mk.appendChild(e)});mk.insertAdjacentHTML('beforeend','<i></i>');
+var l1=$('lb1');if(l1)l1.textContent=nm;
+(function(){var n=14,t=['0 0','100% 0'],b=['0 100%','100% 100%'];for(var i=n;i>=0;i--){var x=(i*100/n)+'%';t.push(x+' '+(i%2?'100%':'calc(100% - 20px)'));b.push(x+' '+(i%2?'0':'20px'))}L.querySelector('.lp.lt').style.clipPath='polygon('+t.join(',')+')';L.querySelector('.lp.lb').style.clipPath='polygon('+b.join(',')+')'})();
 function pre(){var u=[],seen={};[].forEach.call(document.querySelectorAll('#bn .th'),function(t){var m=/url\(["']?([^"')]+)["']?\)/.exec(t.getAttribute('style')||'');if(m&&!seen[m[1]]){seen[m[1]]=1;u.push(m[1])}});
  [].forEach.call(document.images,function(im){if(im.src&&!seen[im.src]){seen[im.src]=1;u.push(im.src)}});
  return Promise.all(u.slice(0,40).map(function(src){return new Promise(function(ok){var im=new Image();im.onload=function(){im.decode?im.decode().then(ok,ok):ok()};im.onerror=ok;im.src=src})}))}
-function go(){if(fin)return;fin=true;L.classList.add('out');document.body.classList.remove('ld');window.__pz=1;var hb=$('hbg');hb.classList.remove('hold');document.body.classList.add('opened');
- setTimeout(reveal,350);setTimeout(function(){L.remove();window.__pz=0;hb.classList.remove('off');document.body.classList.remove('opened')},1500)}
-Promise.all([Promise.race([pre(),new Promise(function(r){setTimeout(r,7000)})]),new Promise(function(r){setTimeout(r,1700)})]).then(go);
-if(document.documentElement.classList.contains('nol'))go()})();
+Promise.race([pre(),new Promise(function(r){setTimeout(r,8000)})]).then(function(){ready=true});
+function finish(){if(fin)return;fin=true;$('num').textContent='100';$('bar').style.width='100%';L.classList.add('gl');
+ setTimeout(function(){L.classList.add('open');document.body.classList.remove('ld');window.__pz=1;var hb=$('hbg');hb.classList.remove('hold');document.body.classList.add('opened');
+  setTimeout(reveal,150);setTimeout(function(){L.classList.add('out')},1300);
+  setTimeout(function(){L.remove();window.__pz=0;hb.classList.remove('off');document.body.classList.remove('opened')},1800)},500)}
+function tick(now){if(fin)return;var n=Math.min(ready?100:99,(now-p0)/2800*100);$('num').textContent=String(Math.floor(n)).padStart(3,'0');$('bar').style.width=n+'%';if(n>=100)setTimeout(finish,350);else requestAnimationFrame(tick)}
+requestAnimationFrame(tick);$('skip').onclick=finish;
+if(document.documentElement.classList.contains('nol'))finish()})();
 </script>
 </body>
 </html>
