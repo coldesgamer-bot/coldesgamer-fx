@@ -17,13 +17,19 @@ module.exports = async (req, res) => {
         if (B.ogt) { set(/(<title>)[^<]*(<\/title>)/, B.ogt); set(/(<meta property="og:title" content=")[^"]*(")/, B.ogt); set(/(<meta name="twitter:title" content=")[^"]*(")/, B.ogt); }
         if (B.ogd) { set(/(<meta property="og:description" content=")[^"]*(")/, B.ogd); set(/(<meta name="twitter:description" content=")[^"]*(")/, B.ogd); set(/(<meta name="description" content=")[^"]*(")/, B.ogd); }
         if (E.bn === false) { html = html.replace(/<meta[^>]*(og:image|twitter:image)[^>]*>\s*/g, '').replace(/(<meta name="twitter:card" content=")[^"]*(")/, '$1summary$2'); }
-        if (B.banner && E.bn !== false) { set(/(<meta property="og:image" content=")[^"]*(")/, B.banner); set(/(<meta name="twitter:image" content=")[^"]*(")/, B.banner); }
+        if (B.banner && E.bn !== false) { if (!/property="og:image"/.test(html)) html = html.replace('</head>', '<meta property="og:image" content="">\n<meta name="twitter:image" content="">\n</head>'); set(/(<meta property="og:image" content=")[^"]*(")/, B.banner); set(/(<meta name="twitter:image" content=")[^"]*(")/, B.banner);
+          const bw = +B.bw, bh = +B.bh;
+          if (bw > 0 && bh > 0) {
+            set(/(<meta property="og:image:width" content=")[^"]*(")/, String(bw)); set(/(<meta property="og:image:height" content=")[^"]*(")/, String(bh));
+            const ra = bw / bh; if (ra < 1.3 || ra > 2.4) html = html.replace(/(<meta name="twitter:card" content=")[^"]*(")/, '$1summary$2');
+          }
+        }
       }
     }
   } catch (e) { /* fall back to the plain page */ }
   // no banner chosen: drop the empty image tags, and add this site's own address
   html = html.replace(/<meta[^>]*(og:image|twitter:image)[^>]*content=""[^>]*>\s*/g, '');
-  if (!/og:image/.test(html)) html = html.replace(/(<meta name="twitter:card" content=")[^"]*(")/, '$1summary$2');
+  if (!/property="og:image" content="[^"]+"/.test(html)) { html = html.replace(/<meta[^>]*og:image:[^>]*>\s*/g, '').replace(/(<meta name="twitter:card" content=")[^"]*(")/, '$1summary$2'); }
   const host = req.headers['x-forwarded-host'] || req.headers.host;
   if (host) html = html.replace('</head>', '<meta property="og:url" content="https://' + esc(host) + '/">\n</head>');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
